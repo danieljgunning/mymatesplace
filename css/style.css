@@ -33,9 +33,9 @@ h2 + .lead { display: block; margin-top: 28px; }
 .btn:hover { background: var(--btn-hover, #fff); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* Hero: just the store. The drawing fills the first screen and stays centred */
+/* Hero: just the store. It stays centred with brick laneway either side. 31vw is the least that shows the whole drawing */
 .hero { background: linear-gradient(var(--blue) 50%, var(--dark) 50%); }
-.scene { width: 100%; height: min(100vh, 52vw); height: min(100svh, 52vw); object-fit: cover; object-position: 50% 100%; }
+.scene { width: 100%; height: max(31vw, min(80vh, 40vw)); height: max(31vw, min(80svh, 40vw)); object-fit: cover; object-position: 50% 100%; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
 
 /* The lane is dark, the Kombi is blue, and the page changes colour between them.
@@ -96,7 +96,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
 footer img { width: 104px; }
 footer p { display: flex; gap: 28px; }
 
-@media (max-aspect-ratio: 1/1) { .scene { height: auto; } }
+@media (max-aspect-ratio: 1/1) { .scene { height: 52vw; } }
+@media (max-aspect-ratio: 1/1) and (max-width: 600px) { .scene { height: auto; } }
 @media (max-width: 860px) {
   .lane, .review, .kombi-top, .menu, .visit { grid-template-columns: 1fr; }
   .lane, .review { gap: 48px; }
