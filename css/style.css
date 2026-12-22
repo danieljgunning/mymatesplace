@@ -1,0 +1,119 @@
+/* My Mate's Place. One typeface, one grid, square-edged photos. */
+@font-face { font-family: Schibsted; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/schibsted-400-700.woff2") format("woff2"); }
+
+:root {
+  --blue: #8fbdd8;      /* Kombi body. Same value is used inside the SVGs */
+  --dark: #263037;      /* the lane. Same value as the ground in the hero drawing */
+  --ink: #1f2a31;
+  --deep: #1f2a31;      /* footer */
+  --light: #e6f0f6;     /* text on dark. There is no pure white on the page */
+  --edge: max(clamp(20px, 5vw, 72px), (100vw - 1360px) / 2);  /* every section lines up on this */
+  --gap: clamp(72px, 9vw, 136px);
+  --col: clamp(32px, 5vw, 80px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--dark); color: var(--light); font: 400 1.125rem/1.55 Schibsted, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+h2, blockquote { font-weight: 600; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+h2 { font-size: clamp(2.75rem, 5.4vw, 5rem); }
+h3 { font-size: 1.375rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+p { text-wrap: pretty; }
+.lead { font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.45; max-width: 25em; }
+.lead + .lead { margin-top: .8em; }
+h2 + .lead { display: block; margin-top: 28px; }
+
+.btn { display: inline-block; padding: 1em 1.6em; background: var(--btn, var(--light)); color: var(--btn-text, var(--ink)); font-weight: 600; font-size: 1.0625rem; line-height: 1; text-decoration: none; transition: background-color .3s, color .3s; }
+.btn:hover { background: var(--btn-hover, #fff); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Hero: just the store. The drawing fills the first screen and stays centred */
+.hero { background: linear-gradient(var(--blue) 50%, var(--dark) 50%); }
+.scene { width: 100%; height: min(100vh, 52vw); height: min(100svh, 52vw); object-fit: cover; object-position: 50% 100%; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
+
+/* The lane is dark, the Kombi is blue, and the page changes colour between them.
+   Without JS each section just keeps its own colour. */
+.shift { --fg: var(--light); --bg: var(--dark); }
+.shift.blue, .shift:not(.live) .kombi { --fg: var(--ink); --bg: var(--blue); }
+.shift, .shift:not(.live) .kombi { background: var(--bg); color: var(--fg); }
+.shift.live { transition: background-color .8s ease, color .8s ease; }
+.kombi { --btn: var(--ink); --btn-text: var(--light); --btn-hover: #3f505b; }
+.shift.live:not(.blue) .kombi { --btn: var(--light); --btn-text: var(--ink); --btn-hover: #fff; }
+
+/* The drawings are the big pieces. Photos are a middle size: one column of the grid, whole subject showing */
+.photo { width: min(100%, 500px); }
+.lane, .review { display: grid; gap: var(--col); padding: var(--gap) var(--edge); }
+.lane { grid-template-columns: 5fr 7fr; align-items: end; }
+.review { grid-template-columns: 7fr 5fr; align-items: center; background: var(--blue); color: var(--ink); }
+.review .photo { justify-self: end; }
+
+/* The logo takes the text colour, so it changes with the page */
+.logo { display: block; width: clamp(140px, 12vw, 176px); aspect-ratio: 1; margin-left: -4px; background: currentColor; -webkit-mask: url("../assets/brand/logo-white.svg") center / contain no-repeat; mask: url("../assets/brand/logo-white.svg") center / contain no-repeat; }
+.lane h2 { margin-top: 56px; }
+
+/* The Kombi */
+.kombi-top { display: grid; grid-template: "words van" 1fr "photo van" auto / 5fr 7fr; gap: clamp(48px, 5vw, 72px) var(--col); padding: var(--gap) var(--edge); overflow: hidden; }
+.kombi-top > div { grid-area: words; }
+.kombi-top .photo { grid-area: photo; }
+.kombi-top .btn { margin-top: 32px; }
+.van { grid-area: van; width: 100%; max-width: 740px; place-self: end; }
+.van.roll { animation: roll 1.6s cubic-bezier(.16, .8, .3, 1); }
+@keyframes roll { from { transform: translateX(-90px); } }
+
+/* Menu */
+.menu { display: grid; grid-template-columns: 5fr 7fr; gap: var(--col); padding: var(--gap) var(--edge); }
+.menu-row { display: grid; grid-template-columns: 1fr 4fr; gap: 12px 24px; padding: 30px 0; border-top: 1px solid #e6f0f638; }
+.menu-row:first-child { border-top: 0; padding-top: 10px; }
+.menu-row:last-child { padding-bottom: 0; }
+.menu-row ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 1.1875rem; line-height: 1.4; }
+.plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.2vw, 16px); margin-top: 56px; }
+.plates img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* Review */
+blockquote { font-size: clamp(2.75rem, 6.2vw, 6rem); }
+figcaption { margin-top: 32px; }
+
+/* Visit */
+.visit { display: grid; grid-template-columns: 5fr 7fr; gap: var(--col); align-items: stretch; padding: var(--gap) var(--edge); }
+address { font-style: normal; }
+.status { margin-top: 28px; font-weight: 600; }
+table { width: 100%; margin-top: 14px; border-collapse: collapse; }
+th, td { padding: 14px 0; border-top: 1px solid #e6f0f638; text-align: left; font-weight: 400; }
+td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.today > * { font-weight: 700; }
+.note { padding-top: 14px; border-top: 1px solid #e6f0f638; font-size: 1rem; }
+.map img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Footer */
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding: 40px var(--edge); background: var(--deep); }
+footer img { width: 104px; }
+footer p { display: flex; gap: 28px; }
+
+@media (max-aspect-ratio: 1/1) { .scene { height: auto; } }
+@media (max-width: 860px) {
+  .lane, .review, .kombi-top, .menu, .visit { grid-template-columns: 1fr; }
+  .lane, .review { gap: 48px; }
+  .lane .photo { order: 1; }
+  .photo { width: 100%; }
+  .kombi-top { grid-template: "words" "van" "photo" / 1fr; gap: 40px; }
+  .van { justify-self: center; max-width: 560px; }
+  .menu { gap: 28px; }
+}
+@media (min-width: 640px) and (max-width: 860px) {
+  .lane, .review { grid-template-columns: 1fr 42vw; gap: 40px; }
+  .kombi-top { grid-template: "words photo" "van van" / 1fr 42vw; align-items: end; }
+}
+@media (max-width: 560px) {
+  body { font-size: 1.0625rem; }
+  .menu-row { grid-template-columns: 1fr; padding: 24px 0; }
+  .menu-row ul { grid-template-columns: 1fr; gap: 4px; font-size: 1.0625rem; }
+  .plates { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .van.roll { animation: none; } .shift.live, .btn { transition: none; } }
